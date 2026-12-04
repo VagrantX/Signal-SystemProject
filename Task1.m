@@ -9,14 +9,23 @@ Nr = 1024;
 Nd = 128;
 Fs = Nr / Tc;
 
-x_matrix = reshape(x1, Nr, Nd); %Nr行，Nd列
-range_fft = fft(x_matrix, Nr, 1); %第一维度（列）做fft
+x1_matrix = reshape(x1, Nr, Nd); %Nr行，Nd列
+range_fft = fft(x1_matrix, Nr, 1); %第一维度（列）做fft
 range_spectrum = abs(range_fft(:, 1));
 range_spectrum_half = range_spectrum(1:Nr/2); %正频率
-plot(1:length(range_spectrum_half), range_spectrum_half)
-[peak_amplitude, peak_index] = max(range_spectrum_half);
-freq_res = Fs / Nr;
-fm = (peak_index - 1) * freq_res;
 
-R_target = c * fm / (2 * K);
-fprintf('目标距离为: %.2f 米\n', R_target);
+[peak_amp, peak_idx] = max(range_spectrum_half);
+
+range_res = c/(2*B);
+range_axis = (0:Nr/2-1) * range_res; 
+figure;
+plot(range_axis, range_spectrum_half);
+xlabel('Range (m)');
+ylabel('Amplitude');
+title('Range FFT Spectrum');
+grid on; hold on;
+R_target = range_axis(peak_idx);
+plot(R_target, peak_amp, 'ro', 'MarkerSize', 6, 'LineWidth', 2);
+legend('Range Spectrum', 'Peak');
+fprintf('The distance of the object: %.2f m\n', R_target);
+
