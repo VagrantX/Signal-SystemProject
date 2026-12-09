@@ -1,6 +1,5 @@
 P = params_basic();
 load('data\fmcw_basic_b.mat');
-
 [r, v] = calc(x2, P);
 fprintf('The distance of the object: %.2f m\n', r);
 fprintf('The velocity of the object: %.2f m/s\n', v);
@@ -22,5 +21,3 @@ xlabel('Velocity (m/s)'); ylabel('Amplitude');
 title('Doppler FFT Spectrum at Target Range Bin');
 legend('Velocity Spectrum', 'Peak');
 %}
-
-
