@@ -4,7 +4,6 @@ c = 3e8;
 fc = 77e9;
 B = 150e6;
 Tc = 8e-6;
-K = B / Tc;
 Nr = 1024;
 Nd = 128;
 lambda = c / fc;
