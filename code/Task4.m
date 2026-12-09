@@ -1,10 +1,4 @@
-c = 3e8;
-fc = 2.253e9;
-B = 178e6;
-Tc = 1/65;
-Nr = 1024;
-Nd = 128;
-fs = 50e3;
+P = params_advanced();
 
 dlgtitle = 'FMCW Simulation';
 M = str2double(inputdlg('Number of Targets M:', dlgtitle, [1 30]));
