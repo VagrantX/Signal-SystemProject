@@ -4,15 +4,9 @@ M = str2double(inputdlg('Number of Targets M:'));
 
 IF = generateSig(R, Vr, P);  % 生成IF信号
 
-wRange = 0.5 - 0.5 * cos(2 * pi * (0 : P.Nr - 1).' / P.Nr);
-wDoppler = 0.5 - 0.5 * cos(2 * pi * (0 : P.Nd - 1) / P.Nd);
-
-windows2D = wRange * wDoppler;
-IFwin = IF .* windows2D;
-rangeFFT = fft(IFwin, [], 1);
-RD = fft(rangeFFT, [], 2);
+RD = fft2(IF);
 RD = fftshift(RD, 2);
-RD = abs(RD(1 : ceil(P.Nr / 2), :));
+RD = abs(RD(1:ceil(P.Nr / 2), :));
 rAxis = (0 : size(RD, 1) - 1) * P.c / (2 * P.B);
 vAxis = ((0 : size(RD, 2) - 1) - floor(size(RD, 2) / 2)) * P.c / (2 * P.fc * P.Nd * P.Tc);
 
