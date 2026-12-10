@@ -1,9 +1,11 @@
-function [s_tx, s_rx] = generateSig(R, Vr, P)
-    time = (0 : P.Nd*P.Nr-1) / P.fs;
-    s_tx = cos(2*pi*(P.fc*time+P.K/2*time.^2));
-    s_rx = zeros(size(time));
+function IF = generateSig(R, Vr, P)
+    t_fast = (0:P.Nr-1).' / P.fs;
+    t_slow = (0:P.Nd-1) * P.Tc;  
+    phi_tx = 2*pi*(P.fc*t_fast + P.K/2*t_fast.^2);
+    IF = zeros(P.Nr, P.Nd);
     for k = 1:numel(R)
-        tau_k = 2*(R(k)+Vr(k)*time)/P.c;
-        s_rx = s_rx + cos(2*pi*(P.fc*(time - tau_k) + P.K/2*(time - tau_k).^2));
+        tau = 2*(R(k) + Vr(k)*t_slow) / P.c;
+        phi_rx = 2*pi*(P.fc*(t_fast - tau) + P.K/2*(t_fast - tau).^2);
+        IF = IF + cos(phi_tx - phi_rx);
     end
 end

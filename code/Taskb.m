@@ -1,4 +1,4 @@
 P = params_basic();
 load('data\fmcw_basic_b.mat');
-[r, v] = calc(x2, P);
+[r, v] = calc(reshape(x2, P.Nr, P.Nd), P);
 outputResults(r, v);

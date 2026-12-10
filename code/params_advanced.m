@@ -4,7 +4,8 @@ function P = params_advanced()
     P.B = 178e6;
     P.Tc = 1/65;
     P.fs = 50e3;
-    P.Nr = floor(P.fs * P.Tc);
-    P.Nd = 128;
-    P.K = P.B/P.Tc;
+    P.Nr = round(P.fs * P.Tc);
+    P.Nd = 256;
+    P.Tc = P.Nr / P.fs;
+    P.K = P.B / P.Tc;
 end
