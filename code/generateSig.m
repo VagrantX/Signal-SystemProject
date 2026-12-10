@@ -1,5 +1,5 @@
 function IF = generateSig(R, Vr, P)
-    t_fast = (0:P.Nr-1).' / P.fs;
+    t_fast = (0:P.Nr-1).' / P.fs;%快时间慢时间分块？？
     t_slow = (0:P.Nd-1) * P.Tc;  
     phi_tx = 2*pi*(P.fc*t_fast + P.K/2*t_fast.^2);
     IF = zeros(P.Nr, P.Nd);
