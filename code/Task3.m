@@ -1,2 +1,3 @@
 P = params_advanced();
-outputResults(calc(generateSig(getTarget(1), P), P));
+[r, v] = calc(generateSig(getTarget(1), P));
+outputResults(r, v);
