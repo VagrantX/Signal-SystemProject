@@ -1,2 +1,2 @@
 P = params_advanced();
-[R, Vr] = input(1);
+outputResults(calc(generateSig(getTarget(1), P), P));
