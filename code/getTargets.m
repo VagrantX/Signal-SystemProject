@@ -1,4 +1,4 @@
-function [R, Vr] = input(M)
+function [R, Vr] = getTargets(M)
     dlgtitle = 'FMCW Simulation';
     prompt = cell(1, 2*M);
     for i = 1:M
