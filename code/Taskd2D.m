@@ -13,10 +13,11 @@ RD = fft2(IFwin);
 RD = fftshift(RD, 2);
 RD = abs(RD(1:ceil(P.Nr / 2), :));
 rAxis = (0 : size(RD, 1) - 1) * P.c / (2 * P.B);
-vAxis = ((0 : size(RD, 2) - 1) - floor(size(RD, 2) / 2)) * P.c / (2 * P.fc * P.Nd * P.Tc);
+fc_eff = P.fc + P.B / 2;
+vAxis = ((0 : P.Nd - 1) - floor(P.Nd / 2)) * P.c / (2 * fc_eff * P.Nd * P.Tc);  % 由于Hann窗的存在，取中间频率作为有效频率进行载波频率补偿
 
 % 二维峰值检测
-threshold = 0.1 * max(RD(:));
+threshold = 0.3 * max(RD(:));
 isPeak = false(size(RD));
 
 for i = 2 : size(RD, 1) - 1
@@ -101,3 +102,20 @@ tCenter = sum(tSlow .* wDoppler) / sum(wDoppler);
 r = rCenter - v * tCenter;  % 按匀速模型将距离回推到第一条 chirp
 outputResults(r, v);
 
+% 绘图
+figure;
+
+imagesc(vAxis, rAxis, 20 * log10(RD / max(RD(:)) + eps));
+
+axis xy;
+colorbar;
+clim([-60, 0]);
+
+hold on;
+
+plot(vAxis(vIdx), rAxis(rIdx), 'ro');
+
+xlabel('Velocity (m/s)');
+ylabel('Range (m)');
+
+ylim([0, 5]);
