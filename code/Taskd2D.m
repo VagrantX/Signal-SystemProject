@@ -72,9 +72,32 @@ end
 
 
 [rIdx, vIdx] = find(isPeak);
-v = vAxis(vIdx);
-rCenter = rAxis(rIdx);
+% 做插值修正结果
+dr = rAxis(2) - rAxis(1);
+dv = vAxis(2) - vAxis(1);
+rCenter = zeros(size(rIdx));
+v = zeros(size(vIdx));
+for k = 1 : numel(rIdx)
+    i = rIdx(k);
+    j = vIdx(k);
+
+    deltaR = 0;
+    deltaV = 0;
+
+    if i > 1 && i < size(RD, 1)
+        deltaR = PeakInterp(RD(i - 1, j), RD(i, j), RD(i + 1, j));
+    end
+
+    if j > 1 && j < size(RD, 2)
+        deltaV = PeakInterp(RD(i, j - 1), RD(i, j), RD(i, j + 1));
+    end
+
+    rCenter(k) = rAxis(i) + deltaR * dr;
+    v(k) = vAxis(j) + deltaV * dv;
+end
+
 tSlow = (0 : P.Nd - 1) * P.Tc;
 tCenter = sum(tSlow .* wDoppler) / sum(wDoppler);
 r = rCenter - v * tCenter;  % 按匀速模型将距离回推到第一条 chirp
 outputResults(r, v);
+
