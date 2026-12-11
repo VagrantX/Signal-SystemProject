@@ -4,14 +4,19 @@ M = str2double(inputdlg('Number of Targets M:'));
 
 IF = generateSig(R, Vr, P);  % 生成IF信号
 
-RD = fft2(IF);
+wRange = 0.5 - 0.5 * cos(2 * pi * (0 : P.Nr - 1).' / P.Nr);
+wDoppler = 0.5 - 0.5 * cos(2 * pi * (0 : P.Nd - 1) / P.Nd);
+windows2D = wRange * wDoppler;
+IFwin = IF .* windows2D;
+
+RD = fft2(IFwin);
 RD = fftshift(RD, 2);
 RD = abs(RD(1:ceil(P.Nr / 2), :));
 rAxis = (0 : size(RD, 1) - 1) * P.c / (2 * P.B);
 vAxis = ((0 : size(RD, 2) - 1) - floor(size(RD, 2) / 2)) * P.c / (2 * P.fc * P.Nd * P.Tc);
 
 % 二维峰值检测
-threshold = 0.15 * max(RD(:));
+threshold = 0.1 * max(RD(:));
 isPeak = false(size(RD));
 
 for i = 2 : size(RD, 1) - 1
@@ -67,6 +72,9 @@ end
 
 
 [rIdx, vIdx] = find(isPeak);
-r = rAxis(rIdx);
 v = vAxis(vIdx);
+rCenter = rAxis(rIdx);
+tSlow = (0 : P.Nd - 1) * P.Tc;
+tCenter = sum(tSlow .* wDoppler) / sum(wDoppler);
+r = rCenter - v * tCenter;  % 按匀速模型将距离回推到第一条 chirp
 outputResults(r, v);
