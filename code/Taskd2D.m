@@ -99,7 +99,7 @@ end
 
 tSlow = (0 : P.Nd - 1) * P.Tc;
 tCenter = sum(tSlow .* wDoppler) / sum(wDoppler);
-r = rCenter - v * tCenter;  % 按匀速模型将距离回推到第一条 chirp
+r = rCenter - v * tCenter - v * fc_eff / P.K;  % 按匀速模型将距离回推到第一条 chirp并进行多普勒频移补偿
 outputResults(r, v);
 
 % 绘图
