@@ -1,7 +1,9 @@
+clear; clc; close all;
 P = params_advanced();
 M = str2double(inputdlg('Number of Targets M (>= 2):'));
 if isempty(M) || ~isfinite(M) || M < 2 || M ~= fix(M)
-    return;
+    warndlg('Invalid Number Input');
+    M = str2double(inputdlg('Number of Targets M (>= 2):'));
 end
 [R, Vr, Vt, A] = getTargetsE(M);
 if isempty(R) || any(~isfinite([R; Vr; Vt; A])) || any(R <= 0) || any(abs(A) >= 90)
