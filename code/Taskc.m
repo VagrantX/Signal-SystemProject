@@ -1,3 +1,4 @@
+clear; clc; close all;
 P = params_advanced();
 [R, Vr] = getTargets(1);
 IF = generateSig(R, Vr, P);
@@ -9,8 +10,6 @@ xlabel('Fast time (ms)');
 ylabel('Amplitude');
 title('Simulated IF Signal — First Chirp');
 grid on;
-
-figure;
 
 [r, v] = calc(IF, P);
 outputResults(r, v);

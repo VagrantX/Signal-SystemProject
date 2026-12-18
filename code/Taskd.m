@@ -1,3 +1,4 @@
+clear; clc; close all;
 P = params_advanced();
 M = str2double(inputdlg('Number of Targets M:'));
 [R, Vr] = getTargets(M);

@@ -1,0 +1,48 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\citation{ti}
+\citation{ti}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}引言}{1}{section.1}\protected@file@percent }
+\newlabel{eq:beat}{{1}{1}{引言}{equation.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}问题分析与方案设计}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}探索和设计过程}{1}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}任务 A、B：由拍频和脉冲间相位估计距离与速度}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 任务 A 至 E 的雷达参数及采样配置}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:params}{{1}{2}{任务 A 至 E 的雷达参数及采样配置}{table.1}{}}
+\newlabel{eq:bins}{{2}{2}{任务 A、B：由拍频和脉冲间相位估计距离与速度}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}任务 C、D：中频信号仿真与多目标分离}{2}{subsection.2.3}\protected@file@percent }
+\newlabel{eq:if}{{3}{2}{任务 C、D：中频信号仿真与多目标分离}{equation.3}{}}
+\newlabel{eq:correct}{{4}{2}{任务 C、D：中频信号仿真与多目标分离}{equation.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}任务 E：利用接收阵列估计平面运动}{3}{subsection.2.4}\protected@file@percent }
+\newlabel{eq:motion}{{5}{3}{任务 E：利用接收阵列估计平面运动}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}任务 F：从实测三角波扫频信号中提取目标轨迹}{3}{subsection.2.5}\protected@file@percent }
+\newlabel{eq:dp}{{7}{3}{任务 F：从实测三角波扫频信号中提取目标轨迹}{equation.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}核心代码与实现}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}距离检测与多普勒处理}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}\texttt  {calc.m} 中的分步检测（节选）}{4}{lstlisting.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}二维轨迹拟合与速度分解}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}\texttt  {calcE.m} 中的位置拟合与速度投影}{4}{lstlisting.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}动态规划与轨迹回溯}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}\texttt  {Taskf.m} 中单个距离单元的得分更新}{4}{lstlisting.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}实验结果与分析}{5}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}任务 A、B：给定数据的主峰核验}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}任务 C、D：同距离目标的速度分离}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 任务 C、D 的初始距离和径向速度估计结果}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:rd}{{2}{5}{任务 C、D 的初始距离和径向速度估计结果}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 任务 D 的距离多普勒谱。幅度以最强峰为基准，红圈标出插值和距离补偿前的峰值位置。}}{5}{figure.1}\protected@file@percent }
+\newlabel{fig:rd}{{1}{5}{任务 D 的距离多普勒谱。幅度以最强峰为基准，红圈标出插值和距离补偿前的峰值位置。}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}任务 E：通过方位角区分同距离目标}{6}{subsection.4.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 任务 E 中两个目标的初始参数与无噪声仿真结果}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:e}{{3}{6}{任务 E 中两个目标的初始参数与无噪声仿真结果}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}切向速度与距离估计误差}{6}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces 不同任务的快时间采样点数、FFT 点数和距离网格间隔}}{6}{table.4}\protected@file@percent }
+\newlabel{tab:grid}{{4}{6}{不同任务的快时间采样点数、FFT 点数和距离网格间隔}{table.4}{}}
+\bibcite{ti}{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}任务 F：实测目标的距离与径向速度}{7}{subsection.4.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 任务 F 的背景归一化得分与目标轨迹（上）及由轨迹斜率估计的径向速度（下）}}{7}{figure.2}\protected@file@percent }
+\newlabel{fig:track}{{2}{7}{任务 F 的背景归一化得分与目标轨迹（上）及由轨迹斜率估计的径向速度（下）}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}结论}{7}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}项目分工}{7}{section.6}\protected@file@percent }
+\gdef \@abspage@last{7}
